@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartTrade AI — Order Block Pro</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#0d1524;--line:#22304a;--muted:#91a0b8;--text:#eef4ff;--green:#25d69a;--red:#ff647c;--yellow:#f7c75e;--blue:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% -10%,#19294a 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#0a1120e8;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:19px;letter-spacing:.3px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.actions{display:flex;gap:10px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#111d30;color:var(--text)}.btn{cursor:pointer}.btn.primary{background:#12684e;border-color:#1b9d75}.status{color:var(--green);font-size:12px}
+main{padding:22px 26px;max-width:1600px;margin:auto}.notice{padding:11px 14px;border:1px solid #80672b;background:#2a2415;color:#f8df9c;border-radius:10px;margin-bottom:18px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:25px;font-weight:750;margin:8px 0 2px}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}
+.section{margin-top:18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.sectionhead h2{font-size:16px;margin:0}.tabs{display:flex;gap:8px}.tab{padding:7px 12px;border-radius:8px;background:#111d30;border:1px solid var(--line);color:var(--muted);cursor:pointer}.tab.active{color:#fff;border-color:#2b966f;background:#123a32}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #1e2a40}th{font-size:11px;color:var(--muted);font-weight:600}td{font-size:13px}.symbol{font-weight:700}.tag{display:inline-block;padding:4px 7px;border-radius:6px;font-size:11px;background:#153a31;color:var(--green)}.tag.red{background:#3a1d2a;color:var(--red)}.tag.yellow{background:#3b3018;color:var(--yellow)}
+.chartbox{height:280px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 54px,#1c2940 55px),repeating-linear-gradient(to right,transparent 0,transparent 72px,#18243a 73px);border-radius:9px;overflow:hidden;margin-top:10px}.chartbox svg{width:100%;height:100%}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px;margin-top:8px}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;margin-right:5px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.controls select,.controls input{background:#0b1423;border:1px solid var(--line);color:var(--text);padding:8px;border-radius:8px}
+.list{display:grid;gap:9px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px;background:#0c1525;border:1px solid #1d2a40;border-radius:8px}.row b{font-size:12px}.small{font-size:11px;color:var(--muted)}
+footer{padding:24px;text-align:center;color:#71819b;font-size:11px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}main{padding:15px}.headerextra{display:none}}
+@media(max-width:520px){header{padding:0 14px}.grid{grid-template-columns:1fr 1fr}.metric .value{font-size:20px}.actions .pill{display:none}}
+</style></head>
+<body>
+<header><div><div class="brand">SMARTTRADE <span>AI</span> <span style="color:#91a0b8;font-weight:500">/ ORDER BLOCK PRO</span></div><div class="sub">NSE market intelligence workspace · 5-minute intraday</div></div><div class="actions"><span class="status">● DEMO MODE</span><span class="pill">NSE · India</span><button class="btn primary" onclick="alert('Live data and broker connection are not enabled in this demo.')">Connect Broker</button></div></header>
+<main>
+<div class="notice"><b>Demo dashboard:</b> sample / illustrative market values only. It is not connected to live NSE data, Chartink, or Zerodha and does not place orders. Do not trade from these sample signals.</div>
+<div class="grid">
+<div class="card metric"><div class="label">NIFTY 50 · SAMPLE</div><div class="value">26,184.30</div><div class="positive">+0.42% <span class="muted">illustrative</span></div></div>
+<div class="card metric"><div class="label">BULLISH WATCHLIST</div><div class="value positive">18</div><div class="small">Sample candidates</div></div>
+<div class="card metric"><div class="label">BEARISH WATCHLIST</div><div class="value negative">11</div><div class="small">Sample candidates</div></div>
+<div class="card metric"><div class="label">MARKET BREADTH</div><div class="value">61.4%</div><div class="small">Illustrative advancing share</div></div>
+</div>
+<div class="section card">
+<div class="sectionhead"><h2>Market scanner</h2><div class="controls"><select id="side" onchange="renderRows()"><option value="all">All setups</option><option value="bull">Bullish</option><option value="bear">Bearish</option></select><select id="tf"><option>5 minute</option><option>15 minute</option><option>Daily</option></select><input id="search" placeholder="Search symbol..." oninput="renderRows()"></div></div>
+<div class="tablewrap"><table><thead><tr><th>SYMBOL</th><th>PRICE</th><th>CHANGE</th><th>BIAS</th><th>SMC SETUP</th><th>RSI</th><th>REL. VOL</th><th>STATUS</th></tr></thead><tbody id="stocks"></tbody></table></div>
+</div>
+<div class="cols section">
+<div class="card"><div class="sectionhead"><h2>Order Block chart · illustrative</h2><div class="tabs"><button class="tab active">5m</button><button class="tab">15m</button><button class="tab">1D</button></div></div>
+<div class="controls"><select><option>RELIANCE (demo)</option><option>HDFCBANK (demo)</option><option>ICICIBANK (demo)</option></select><span class="pill">BOS · Bullish</span><span class="pill">CHoCH · Detected</span></div>
+<div class="chartbox"><svg viewBox="0 0 800 280" preserveAspectRatio="none">
+<rect x="30" y="170" width="740" height="38" fill="#19c58a" opacity=".13"/><text x="40" y="193" fill="#39dca8" font-size="12">Bullish OB zone</text>
+<rect x="430" y="65" width="330" height="30" fill="#ff647c" opacity=".12"/><text x="440" y="84" fill="#ff8294" font-size="12">Bearish supply zone</text>
+<path d="M0 200 L40 188 L75 195 L110 165 L145 180 L180 150 L215 160 L250 128 L285 145 L320 112 L355 120 L390 95 L425 112 L460 86 L495 104 L530 74 L565 92 L600 66 L635 78 L670 51 L705 68 L740 42 L800 50" fill="none" stroke="#57b4ff" stroke-width="2.5"/>
+<path d="M0 200 L40 188 L75 195 L110 165 L145 180 L180 150 L215 160 L250 128 L285 145 L320 112 L355 120 L390 95 L425 112 L460 86 L495 104 L530 74 L565 92 L600 66 L635 78 L670 51 L705 68 L740 42 L800 50 L800 280 L0 280Z" fill="#57b4ff" opacity=".05"/>
+<line x1="0" y1="170" x2="800" y2="170" stroke="#25d69a" stroke-dasharray="5 5"/><text x="680" y="162" fill="#25d69a" font-size="11">OB mid</text>
+<line x1="0" y1="115" x2="800" y2="115" stroke="#f7c75e" stroke-dasharray="4 5"/><text x="680" y="108" fill="#f7c75e" font-size="11">BOS</text>
+</svg></div><div class="legend"><span><i class="dot" style="background:#25d69a"></i>Bullish order block</span><span><i class="dot" style="background:#ff647c"></i>Supply zone</span><span><i class="dot" style="background:#57b4ff"></i>Price path</span></div></div>
+<div class="card"><div class="sectionhead"><h2>SMC signal engine</h2><span class="tag yellow">Simulation</span></div><div class="list">
+<div class="row"><div><b>Market structure</b><div class="small">BOS / CHoCH detection</div></div><span class="tag">Bullish</span></div>
+<div class="row"><div><b>Liquidity sweep</b><div class="small">Prior swing low taken</div></div><span class="tag">Detected</span></div>
+<div class="row"><div><b>Fair Value Gap</b><div class="small">3-candle imbalance</div></div><span class="tag">Present</span></div>
+<div class="row"><div><b>Order block retest</b><div class="small">Wait for 5m close confirmation</div></div><span class="tag yellow">Waiting</span></div>
+<div class="row"><div><b>Risk check</b><div class="small">Illustrative R:R threshold 1:2</div></div><span class="tag yellow">Not verified</span></div>
+</div></div>
+</div>
+<div class="cols section">
+<div class="card"><div class="sectionhead"><h2>Bullish opportunities</h2><span class="tag">Watchlist</span></div><div class="list" id="bulls"></div></div>
+<div class="card"><div class="sectionhead"><h2>Bearish opportunities</h2><span class="tag red">Watchlist</span></div><div class="list" id="bears"></div></div>
+</div>
+</main><footer>SmartTrade AI · Prototype interface · Market data and signals are illustrative only · No investment advice</footer>
+<script>
+const data=[
+['RELIANCE','1,482.50','+0.8%','bull','Bullish OB retest','61','1.8x','WAIT'],
+['HDFCBANK','1,742.20','+0.5%','bull','BOS + FVG','59','1.6x','CONFIRM'],
+['ICICIBANK','1,326.80','+1.1%','bull','Liquidity sweep','64','2.1x','WATCH'],
+['TATAMOTORS','684.10','-0.7%','bear','Bearish OB retest','43','1.7x','WATCH'],
+['INFY','1,598.40','-0.4%','bear','CHoCH bearish','46','1.5x','WAIT'],
+['SBIN','812.30','+0.9%','bull','BOS + OB','62','1.9x','CONFIRM'],
+['LT','3,612.00','-0.3%','bear','Supply rejection','48','1.4x','WATCH']];
+function renderRows(){let s=document.getElementById('side').value,q=document.getElementById('search').value.toUpperCase();document.getElementById('stocks').innerHTML=data.filter(x=>(s==='all'||x[3]===s)&&x[0].includes(q)).map(x=>`<tr><td class="symbol">${x[0]}</td><td>₹${x[1]}</td><td class="${x[3]==='bull'?'positive':'negative'}">${x[2]}</td><td><span class="tag ${x[3]==='bear'?'red':''}">${x[3].toUpperCase()}</span></td><td>${x[4]}</td><td>${x[5]}</td><td>${x[6]}</td><td><span class="tag yellow">${x[7]}</span></td></tr>`).join('')}
+function list(id,side){document.getElementById(id).innerHTML=data.filter(x=>x[3]===side).map(x=>`<div class="row"><div><b>${x[0]}</b><div class="small">${x[4]} · RSI ${x[5]}</div></div><span class="${side==='bull'?'positive':'negative'}">${x[2]}</span></div>`).join('')}
+renderRows();list('bulls','bull');list('bears','bear');
+</script></body></html>
